@@ -321,7 +321,7 @@ function getCartDetailed() {
     .map((item) => {
       const product = products.find((p) => p.id === item.productId);
       if (!product) return null;
-      const safeQty = Math.min(item.quantity, Math.max(product.stock, 0));
+      const safeQty = Math.max(0, Number(item.quantity) || 0);
       return {
         product,
         quantity: safeQty,
@@ -471,7 +471,7 @@ function logoutAdmin() {
   localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
 }
 
-/* ---------- Orders (Checkout Total Bug Fixed + Customer Privacy) ---------- */
+/* ---------- Order Management & Checkout ---------- */
 
 function getOrders() {
   return readStorage(STORAGE_KEYS.ORDERS, INITIAL_ORDERS);
